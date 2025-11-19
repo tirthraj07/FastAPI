@@ -9,6 +9,9 @@ from src.app.exceptions.handlers import http_exception_handler, product_creation
 from src.app.exceptions.custom_exceptions import ProductCreationFailed, ProductNotFound
 from src.app.config.logger_config import configure_logger
 from src.app.filters.dependencies.rate_limiter import rate_limiter
+from src.app.filters.middleware.request_id_middleware import request_id_middleware
+from src.app.filters.middleware.logging_middleware import logging_middleware
+
 
 # Initialize logger BEFORE FastAPI starts
 logger = configure_logger()
@@ -40,6 +43,10 @@ Base.metadata.create_all(bind=engine)
 app.add_exception_handler(HTTPException, http_exception_handler)
 app.add_exception_handler(ProductCreationFailed, product_creation_failed_handler)
 app.add_exception_handler(ProductNotFound, product_not_found_handler)
+
+# Add middleware
+app.middleware("http")(request_id_middleware)
+app.middleware("http")(logging_middleware)
 
 # Add routers
 app.include_router(router=products_controller.router)

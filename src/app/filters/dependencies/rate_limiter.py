@@ -1,7 +1,7 @@
 from fastapi import Request, HTTPException
 from cachetools import TTLCache
 from time import time
-from src.app.config.logger_config import logger
+from loguru import logger
 
 # Cache:
 # Key: (client_ip, route)
