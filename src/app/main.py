@@ -1,6 +1,6 @@
+from fastapi import FastAPI, HTTPException, Depends
 from contextlib import asynccontextmanager
-
-from fastapi import FastAPI, HTTPException
+from functools import partial
 
 from src.app.config.app_config import app_config
 from src.app.config.database import Base, engine
@@ -8,6 +8,7 @@ from src.app.controllers import products_controller
 from src.app.exceptions.handlers import http_exception_handler, product_creation_failed_handler, product_not_found_handler
 from src.app.exceptions.custom_exceptions import ProductCreationFailed, ProductNotFound
 from src.app.config.logger_config import configure_logger
+from src.app.filters.dependencies.rate_limiter import rate_limiter
 
 # Initialize logger BEFORE FastAPI starts
 logger = configure_logger()
@@ -29,7 +30,8 @@ app = FastAPI(
     title=app_config["app_name"],
     version=app_config["app_version"],
     description=app_config["description"],
-    lifespan=app_lifespan
+    lifespan=app_lifespan,
+    dependencies=[Depends(partial(rate_limiter, limit=10, window=60))]
 )
 
 Base.metadata.create_all(bind=engine)
