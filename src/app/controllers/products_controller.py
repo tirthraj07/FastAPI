@@ -5,8 +5,9 @@ from typing import List, Optional
 from src.app.config.database import get_db
 from src.app.dto.products_dto import ProductCreate, ProductRead
 from src.app.services import products_service
+from src.app.exceptions.custom_exceptions import ProductCreationFailed, ProductNotFound
 
-router = APIRouter()
+router = APIRouter(prefix="/api/v1")
 
 
 @router.get("/products", response_model=List[ProductRead])
@@ -21,25 +22,25 @@ def create_product(product: ProductCreate, db: Session = Depends(get_db)) -> Pro
     new_product = products_service.create_product(db, product)
     if new_product:
         return new_product
-    raise HTTPException(status_code=400, detail="Failed to create product")
+    raise ProductCreationFailed()
 
 @router.get("/products/{product_id}", response_model=ProductRead)
 def get_product(product_id: int, db: Session = Depends(get_db)) -> ProductRead:
     product = products_service.get_product(db, product_id)
     if product:
         return product
-    raise HTTPException(status_code=404, detail="Product not found")
+    raise ProductNotFound(product_id)
 
 @router.put("/products/{product_id}", response_model=ProductRead)
 def update_product(product_id: int, product: ProductCreate, db: Session = Depends(get_db)) -> ProductRead:
     updated_product = products_service.update_product(db, product_id, product)
     if updated_product:
         return updated_product
-    raise HTTPException(status_code=404, detail="Product not found")
+    raise ProductNotFound(product_id)
 
 @router.delete("/products/{product_id}", response_model=ProductRead)
 def delete_product(product_id: int, db: Session = Depends(get_db)) -> ProductRead:
     deleted_product = products_service.delete_product(db, product_id)
     if deleted_product:
         return deleted_product
-    raise HTTPException(status_code=404, detail="Product not found")
+    raise ProductNotFound(product_id)
