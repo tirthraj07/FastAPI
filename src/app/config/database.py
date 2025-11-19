@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from typing import Generator
 
 engine = create_engine(
-    app_config.DATABASE_URL,
+    app_config["database_url"],
     pool_size=10,            # number of DB connections
     max_overflow=20,         # extra connections allowed
     pool_timeout=30,

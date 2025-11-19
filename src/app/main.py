@@ -7,9 +7,9 @@ from src.app.exceptions.handlers import http_exception_handler, product_creation
 from src.app.exceptions.custom_exceptions import ProductCreationFailed, ProductNotFound
 
 app = FastAPI(
-    title=app_config.app_name,
-    version=app_config.app_version,
-    description=app_config.app_description
+    title=app_config["app_name"],
+    version=app_config["app_version"],
+    description=app_config["description"]
 )
 
 Base.metadata.create_all(bind=engine)
