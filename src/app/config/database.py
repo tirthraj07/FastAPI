@@ -2,6 +2,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 from src.app.config.app_config import app_config
 
+from sqlalchemy.orm import Session
+from typing import Generator
 
 engine = create_engine(
     app_config.DATABASE_URL,
@@ -20,7 +22,7 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 # Dependency injected into routes
-def get_db():
+def get_db() -> Generator[Session, None, None]:
     db = SessionLocal()
     try:
         yield db
