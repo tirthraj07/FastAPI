@@ -2,4 +2,4 @@ app_name = "FastAPI App"
 app_version = "1.0"
 description = "FastAPI Tutorial - Tirthraj Mahajan"
 
-include-profiles = ["dev"]
+include-profiles = ["dev", "log"]
