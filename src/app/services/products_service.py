@@ -1,7 +1,18 @@
-from src.app.models.products import Product
-from src.app.repositories import product_repository
 from typing import List
 
+from sqlalchemy.orm import Session
 
-def get_all_products() -> List[Product]:
-    return product_repository.get_all_products()
+from src.app.dto.products_dto import ProductCreate
+from src.app.models.products import Product
+
+
+def get_all_products(db: Session) -> List[Product]:
+    return db.query(Product).all()
+
+
+def create_product(db: Session, product_data: ProductCreate) -> Product:
+    new_product = Product(**product_data.model_dump())
+    db.add(new_product)
+    db.commit()
+    db.refresh(new_product)
+    return new_product
