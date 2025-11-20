@@ -28,7 +28,7 @@ async def security_headers_middleware(request: Request, call_next):
 
     # Strict Transport Security (HTTPS only)
     # Only enable this in HTTPS environments (not localhost)
-    response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains; preload"
+    # response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains; preload"
 
     # OPTIONAL: Content Security Policy (HIGHLY recommended)
     # This prevents inline scripts and restricts external sources.

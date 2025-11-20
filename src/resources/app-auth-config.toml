@@ -1,0 +1,4 @@
+[security]
+
+issuer = "${OAUTH_ISSUER_URL}"
+audience = "${OAUTH_AUDIENCE}"

@@ -21,9 +21,7 @@ def get_client_ip(request: Request) -> str:
     return ip
 
 def rate_limiter(
-    request: Request,
-    limit: int = 10,       # max requests
-    window: int = 60       # seconds
+    request: Request
 ):
     """
     Per-IP + Per-Route rate limiting dependency.
@@ -33,6 +31,8 @@ def rate_limiter(
 
     client_ip = get_client_ip(request)
     route_path = request.url.path
+    limit = 10
+    window = 60
 
     logger.info(f"Rate limiting request: IP={client_ip}, Route={route_path}")
 
